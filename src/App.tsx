@@ -40,7 +40,7 @@ export default function App() {
         ))}
       </nav>
 
-      <main>
+      <main key={route}>
         <Page />
       </main>
 

@@ -168,3 +168,58 @@ footer {
 footer p + p {
   margin-top: 0;
 }
+
+/* Unveiling on arrival: the wordmark is "written" left to right,
+   then each block fades up in turn. */
+
+@keyframes write {
+  from {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+  to {
+    clip-path: inset(-20% -10% -20% 0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wordmark {
+    animation: write 1.2s cubic-bezier(0.65, 0, 0.35, 1) both;
+  }
+
+  .hero > :not(.wordmark, .principles),
+  section,
+  .principles li,
+  footer {
+    animation: rise 0.7s ease-out both;
+    animation-delay: calc(var(--step, 0) * 120ms + var(--start, 0ms));
+  }
+
+  /* About starts after the wordmark has been written; Manifesto starts right away */
+  .wordmark ~ * {
+    --start: 900ms;
+  }
+
+  .hero > :nth-child(2) { --step: 1; }
+  .hero > :nth-child(3) { --step: 2; }
+  .hero > :nth-child(4) { --step: 3; }
+  .hero > :nth-child(5) { --step: 4; }
+  section { --step: 5; --start: 900ms; }
+
+  .principles li:nth-child(1) { --step: 3; }
+  .principles li:nth-child(2) { --step: 4; }
+  .principles li:nth-child(3) { --step: 5; }
+  .principles li:nth-child(4) { --step: 6; }
+  .principles li:nth-child(5) { --step: 7; }
+  footer { --step: 8; --start: 600ms; }
+}
