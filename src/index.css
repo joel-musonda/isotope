@@ -10,21 +10,11 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: Inter, Geist, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: "Fredoka Variable", "Helvetica Neue", Arial, sans-serif;
   font-size: 16px;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
@@ -44,7 +34,8 @@ a {
   transition: color 0.15s;
 }
 
-a:hover {
+a:hover,
+a[aria-current="page"] {
   color: var(--text);
 }
 
@@ -98,6 +89,11 @@ h1 {
   margin: 3rem 0 1rem;
 }
 
+/* Manifesto page: title sits right under its label, with no wordmark above */
+.label:first-child + h1 {
+  margin-top: 0.75rem;
+}
+
 h2 {
   font-size: 1.125rem;
   font-weight: 500;
@@ -139,6 +135,7 @@ section {
 .principles {
   list-style: none;
   padding: 0;
+  margin-top: 2.5rem;
 }
 
 .principles li {
@@ -146,13 +143,12 @@ section {
   border-top: 1px solid var(--border);
 }
 
-.principles h3 {
+.principles h2 {
   font-size: 1rem;
-  font-weight: 500;
-  margin-bottom: 0.25rem;
+  margin: 0 0 0.25rem;
 }
 
-.principles h3 span {
+.principles h2 span {
   color: var(--muted);
   font-weight: 400;
   margin-right: 0.5rem;
