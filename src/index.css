@@ -1,0 +1,174 @@
+:root {
+  --bg: #000000;
+  --text: #ededed;
+  --muted: #8f8f8f;
+  --border: #222222;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, Geist, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+ol {
+  margin: 0;
+}
+
+a {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+
+a:hover {
+  color: var(--text);
+}
+
+a:focus-visible {
+  outline: 1px solid var(--text);
+  outline-offset: 4px;
+}
+
+/* Navigation: a few quiet links, top right */
+
+nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  padding: 1rem 1.5rem;
+  font-size: 0.875rem;
+}
+
+/* One narrow reading column */
+
+main,
+footer {
+  width: min(36rem, calc(100% - 3rem));
+  margin: 0 auto;
+}
+
+.hero {
+  padding: 4rem 0 5rem;
+}
+
+.wordmark {
+  font-size: clamp(2.25rem, 9vw, 3.5rem);
+  font-weight: 300;
+  letter-spacing: 0.2em;
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+
+.label {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1 {
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  margin: 3rem 0 1rem;
+}
+
+h2 {
+  font-size: 1.125rem;
+  font-weight: 500;
+  margin: 0.5rem 0 1rem;
+}
+
+p + p {
+  margin-top: 1rem;
+}
+
+main p:not(.label, .status, .wordmark) {
+  color: #c4c4c4;
+}
+
+.status {
+  margin-top: 2rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.status span {
+  font-size: 0.5rem;
+  vertical-align: 0.15em;
+  margin-right: 0.35rem;
+}
+
+.more {
+  display: inline-block;
+  margin-top: 1rem;
+  font-size: 0.875rem;
+}
+
+section {
+  padding: 3.5rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.principles {
+  list-style: none;
+  padding: 0;
+}
+
+.principles li {
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--border);
+}
+
+.principles h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.principles h3 span {
+  color: var(--muted);
+  font-weight: 400;
+  margin-right: 0.5rem;
+}
+
+footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 2rem 0 3rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+footer p + p {
+  margin-top: 0;
+}
