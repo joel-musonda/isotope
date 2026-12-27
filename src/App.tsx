@@ -1,53 +1,53 @@
 import { useEffect, useState } from "react";
-import About from "./pages/About";
-import Manifesto from "./pages/Manifesto";
+import { Footer } from "./components/Footer";
+import { Navbar } from "./components/Navbar";
+import type { Route } from "./components/Navbar";
+import { AboutPage } from "./pages/About";
+import { PrinciplesPage } from "./pages/Principles";
+import { ResearchPage } from "./pages/Research";
 
-// Hash routes (#/ and #/manifesto) work on any static host without server config.
-const pages = {
-  "#/": { name: "About", title: "Isotope — Software Maintenance, Rethought", Page: About },
-  "#/manifesto": { name: "Manifesto", title: "Manifesto — Isotope", Page: Manifesto },
+const titles: Record<Route, string> = {
+  about: "Isotope — Software Maintenance, Rethought",
+  principles: "Principles — Isotope",
+  research: "Research — Isotope",
 };
-type Route = keyof typeof pages;
 
-function currentRoute(): Route {
-  return window.location.hash in pages ? (window.location.hash as Route) : "#/";
+function parseRoute(): Route {
+  const value = window.location.hash.replace(/^#\/?/, "").toLowerCase();
+  if (value === "principles" || value === "manifesto") return "principles";
+  if (value === "research") return "research";
+  return "about";
 }
 
 export default function App() {
-  const [route, setRoute] = useState(currentRoute);
+  const [route, setRoute] = useState<Route>(parseRoute);
 
   useEffect(() => {
-    const onChange = () => {
-      setRoute(currentRoute());
+    const onHashChange = () => {
+      setRoute(parseRoute());
       window.scrollTo(0, 0);
     };
-    window.addEventListener("hashchange", onChange);
-    return () => window.removeEventListener("hashchange", onChange);
+
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
-  const { title, Page } = pages[route];
   useEffect(() => {
-    document.title = title;
-  }, [title]);
+    document.title = titles[route];
+  }, [route]);
 
   return (
     <>
-      <nav aria-label="Primary">
-        {(Object.keys(pages) as Route[]).map((r) => (
-          <a key={r} href={r} aria-current={r === route ? "page" : undefined}>
-            {pages[r].name}
-          </a>
-        ))}
-      </nav>
-
-      <main key={route}>
-        <Page />
+      <Navbar route={route} />
+      <main className="page">
+        <span className="rail" aria-hidden="true" />
+        <div className="page-body" key={route}>
+          {route === "about" && <AboutPage />}
+          {route === "principles" && <PrinciplesPage />}
+          {route === "research" && <ResearchPage />}
+          <Footer />
+        </div>
       </main>
-
-      <footer>
-        <p>An independent engineering project by Joel Musonda.</p>
-        <p>© 2026</p>
-      </footer>
     </>
   );
 }

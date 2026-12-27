@@ -1,31 +1,37 @@
-import { Section, Status } from "../components/Section";
+import { Reveal } from "../components/Reveal";
+import { idea, project } from "../content";
 
-export default function About() {
+export function AboutPage() {
   return (
     <>
       <header className="hero">
-        <p className="wordmark">ISOTOPE</p>
-        <h1>Software breaks. Understanding why shouldn’t be so difficult.</h1>
-        <p>
-          Isotope is an experiment in building software that can help maintain
-          itself. An AI-powered system designed to monitor applications,
-          investigate failures, reproduce bugs and propose verified fixes.
-        </p>
-        <Status />
-        <a className="more" href="#/manifesto">
-          Read the manifesto →
-        </a>
+        <div className="rule" aria-hidden="true">
+          <span className="rule-diamond" />
+          <span className="rule-node" />
+        </div>
+
+        <h1 className="brand">{project.name}</h1>
+        <p className="tagline">{project.tagline}.</p>
+
+        <p className="lede">{project.summary}</p>
       </header>
 
-      <Section id="idea" label="The idea" title="Beyond generating code.">
-        <p>Isotope aims to move beyond AI that simply writes code.</p>
-        <p>
-          It explores systems that can understand existing software,
-          interact with it, investigate problems and establish whether their
-          proposed solutions actually work.
-        </p>
-        <p>Not just generating a fix. Understanding the problem behind it.</p>
-      </Section>
+      <Reveal>
+        <section className="section">
+          <p className="section-label">About</p>
+          <h2 className="section-title">{idea.heading}</h2>
+          <div className="prose">
+            {idea.paragraphs.map((text) => (
+              <p key={text}>{text}</p>
+            ))}
+          </div>
+          <p className="page-next">
+            <a href="#/principles">
+              Read the principles <span aria-hidden="true">→</span>
+            </a>
+          </p>
+        </section>
+      </Reveal>
     </>
   );
 }
