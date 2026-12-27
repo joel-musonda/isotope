@@ -19,11 +19,3 @@ export function Section({
     </section>
   );
 }
-
-export function Status() {
-  return (
-    <p className="status">
-      <span aria-hidden="true">●</span> In development
-    </p>
-  );
-}
